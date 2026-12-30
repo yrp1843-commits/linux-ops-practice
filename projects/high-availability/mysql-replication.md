@@ -385,9 +385,6 @@ select * from ha_test.t1;
 原因：二进制安装的默认配置没开复制功能。
 解决：就是第 1 步追加的那段配置，重启后生效。
 
-## 面试怎么讲
-
-> 我在三台 CentOS 7 虚拟机上搭过一主两从的 MySQL GTID 复制。主库开启 binlog 和 GTID，从库用 master_auto_position 自动对齐位置。搭的时候遇到克隆机 server_uuid 相同的问题，删 auto.cnf 重新生成解决的。验证方法是主库写入、从库查到，并确认 Slave_IO 和 Slave_SQL 两个线程都是 Yes。主从的作用是数据冗余和读写分离，也是后面 MHA 自动切换的基础。
 
 ## 常用命令速查表
 

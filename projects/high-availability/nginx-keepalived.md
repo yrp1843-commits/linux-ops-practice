@@ -486,9 +486,6 @@ systemctl start keepalived
 原因：浏览器复用连接（keepalive），同一连接被分到同一后端。
 解决：用 curl 连续请求验证轮询；浏览器里关掉重开或等连接断开再刷新。生产环境这不算故障。
 
-## 面试怎么讲
-
-> 我搭了 Nginx 负载均衡加 Keepalived 高可用入口：后端两台，Nginx upstream 轮询分发，页面显示后端 IP 验证分流；Keepalived 提供 VIP 192.168.9.200，主备两台 Nginx，配了 Nginx 健康检查脚本。模拟故障停掉主节点 Keepalived，VIP 自动漂到备机且访问不中断，恢复后自动漂回。踩过的坑是默认站点抢 80 要加 default_server、老版本 Keepalived 配置必须多行写。
 
 ## 常用命令速查表
 

@@ -326,9 +326,6 @@ bye             退出
 - 原因：配置文件自带的模板内容。
 - 解决：`cat /etc/exports` 通读一遍，注释掉或删掉不认识的旧行，只留自己加的规则，再 `exportfs -rav` 重新加载。配置文件改之前先通读，是好习惯。
 
-## 面试怎么讲
-
-「NFS 我把原机的 /data/nfs 共享给整个网段，web01 挂载到 /mnt/nfs 并写进 fstab 开机自动挂，两边读写同一份文件验证通过。FTP 用 vsftpd，关了匿名登录，账号用 nologin shell 只让传文件不能 ssh，再用 chroot 把它锁在家目录里。这里踩过一个坑：nologin 不在 /etc/shells 名单里 vsftpd 会拒绝登录，密码对也登不上，把它加进名单才解决。yum 源失效时 vsftpd 是从华为云镜像下 rpm 包手动装的。」
 
 ## 附：echo 一键版（对照，手动做熟后再看）
 

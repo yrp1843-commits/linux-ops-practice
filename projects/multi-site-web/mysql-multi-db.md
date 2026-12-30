@@ -203,9 +203,6 @@ ALTER USER 'site1_user'@'localhost' IDENTIFIED BY '<your-password>';
 FLUSH PRIVILEGES;
 ```
 
-## 面试怎么讲
-
-「两个站点我各建了一个库和一个账号，授权只给到自己库的全部权限，不给跨库权限。验证的时候我故意用 site1 的账号去访问 site2 的库，报 1044 被拒绝，证明隔离生效；访问自己的库是正常的。另外用 mysqldump 把两个库都备份成了 SQL 文件。还有个细节，我们那台 MySQL 的 socket 在 /tmp 下，登录和备份都要用 -S 指定路径，这个坑我踩过。」
 
 ## 常用命令速查表
 

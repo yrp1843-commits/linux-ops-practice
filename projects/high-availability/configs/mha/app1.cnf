@@ -1,0 +1,21 @@
+[server default]
+manager_workdir=/var/log/masterha/app1
+manager_log=/var/log/masterha/app1/manager.log
+remote_workdir=/tmp
+user=mha
+password=<your-password>
+repl_user=repl
+repl_password=<your-password>
+ssh_user=root
+ping_interval=3
+
+[server1]
+hostname=192.168.9.100
+candidate_master=1
+
+[server2]
+hostname=192.168.9.101
+candidate_master=1
+
+[server3]
+hostname=192.168.9.102

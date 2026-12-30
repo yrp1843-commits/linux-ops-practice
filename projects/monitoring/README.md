@@ -10,6 +10,14 @@
 2. QQ 邮箱 SMTP 中文邮件报警配置完成：模拟停止一台主机 Agent 后收到中文报警邮件，恢复 Agent 后收到中文恢复邮件，报警—恢复闭环实际验证通过；
 3. Prometheus + Grafana + Node Exporter 部署完成，三台主机指标每 15 秒抓取一次，目标全部在线；Grafana 仪表盘可集中查看三台主机的 CPU、内存、磁盘使用情况和在线状态，相关服务均设置开机自启。
 
+## 实质性交付物（实操使用的配置文件）
+
+- [configs/prometheus/prometheus.yml](configs/prometheus/prometheus.yml)：三台 Node Exporter 抓取配置（15 秒）
+- [configs/prometheus/alerts.yml](configs/prometheus/alerts.yml)：目标宕机/磁盘/内存告警规则
+- [configs/grafana/node-monitor-dashboard.json](configs/grafana/node-monitor-dashboard.json)：Grafana 仪表盘（可导入，CPU/内存/磁盘/在线目标）
+- [configs/zabbix/zabbix_agentd.conf](configs/zabbix/zabbix_agentd.conf)：Zabbix Agent 配置
+- [configs/systemd/node_exporter.service](configs/systemd/node_exporter.service)：Node Exporter 开机自启单元
+
 ## 详细文档
 
 - [Zabbix 三台监控与邮件报警](zabbix.md)

@@ -264,7 +264,7 @@ exit;
 
 4. 敲 `exit;` 回车退出 MySQL，提示符变回 `[root@...]#`。
 
-解释：`repl` 是复制账号，密码 `repl123`；`'192.168.9.%'` 表示允许 192.168.9 网段的机器用这个账号登录（% 是通配符）。`mha` 账号是下一篇 MHA 用的（密码 `mha123`，和下一篇配置文件里写的一致），先一起建好。`flush privileges` 是让权限立刻生效。
+解释：`repl` 是复制账号，密码 `<your-password>`；`'192.168.9.%'` 表示允许 192.168.9 网段的机器用这个账号登录（% 是通配符）。`mha` 账号是下一篇 MHA 用的（密码 `<your-password>`，和下一篇配置文件里写的一致），先一起建好。`flush privileges` 是让权限立刻生效。
 
 ### 第 5 步：在两台从库上指向主库（.101、.102 分别手动做）
 
@@ -288,7 +288,7 @@ exit;
    change master to
      master_host='192.168.9.100',
      master_user='repl',
-     master_password='repl123',
+     master_password='<your-password>',
      master_auto_position=1;
    start slave;
    ```
@@ -319,7 +319,7 @@ exit;
    change master to
      master_host='192.168.9.100',
      master_user='repl',
-     master_password='repl123',
+     master_password='<your-password>',
      master_auto_position=1;
    start slave;
    ```

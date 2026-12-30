@@ -11,6 +11,14 @@
 3. Redis 6 节点 3 主 3 从集群搭建完成，16384 个槽位全部分配，集群状态正常；模拟停止一个主节点，其从节点自动升主，原有数据仍可正常读取，节点恢复后重新加入集群；
 4. Nginx 双后端负载均衡轮询验证通过，请求可分发到两台后端；模拟停止主节点 Keepalived，虚拟 IP（VIP）自动漂移到备机，通过 VIP 访问 Web 服务不中断，恢复后 VIP 回到主节点。
 
+## 实质性交付物（实操使用的配置文件与脚本）
+
+- [configs/mysql/](configs/mysql/)：三台 MySQL GTID 复制配置（server-id 100/101/102）
+- [configs/mha/app1.cnf](configs/mha/app1.cnf)：MHA 自动故障切换配置（密码占位）
+- [configs/redis/redis-6379.conf](configs/redis/redis-6379.conf) + [scripts/create-redis-cluster.sh](scripts/create-redis-cluster.sh)：Redis 集群节点配置与建集群命令
+- [configs/nginx/lb.conf](configs/nginx/lb.conf)：Nginx 负载均衡 upstream 配置
+- [configs/keepalived/](configs/keepalived/)：Keepalived 主/备配置（VIP 192.168.9.200、Nginx 健康检查）
+
 ## 详细文档与实操截图
 
 - [MySQL 一主两从 GTID 复制](mysql-replication.md)

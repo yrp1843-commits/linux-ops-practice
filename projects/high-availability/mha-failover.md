@@ -359,7 +359,7 @@ ssh root@192.168.9.102 hostname -I
 5. 按 `Esc`，敲 `:wq` 回车，保存退出。
 6. 验证写对了：`cat /etc/masterha/app1.cnf` 回车，逐行对照上面的内容，特别看三处：`password=<your-password>`、`repl_password=<your-password>`、三个 hostname 分别是 .100/.101/.102。发现写错就重新 `vim /etc/masterha/app1.cnf` 改，改完 `:wq`。
 
-解释：`user/password` 是 MHA 连 MySQL 用的账号（上一篇建的 mha 账号，密码 mha123）；`repl_user` 是复制账号；`ping_interval=3` 是每 3 秒检查一次主库死活；`candidate_master=1` 表示这台可以被选为新主库（.100 和 .101 都标了，.102 不标，意思是优先让 .101 接班）。
+解释：`user/password` 是 MHA 连 MySQL 用的账号（上一篇建的 mha 账号，密码 <your-password>）；`repl_user` 是复制账号；`ping_interval=3` 是每 3 秒检查一次主库死活；`candidate_master=1` 表示这台可以被选为新主库（.100 和 .101 都标了，.102 不标，意思是优先让 .101 接班）。
 
 ### 第 6 步：检查配置对不对（只在 .100 上敲）
 
@@ -429,7 +429,7 @@ service mysql start
 stop slave;
 reset slave all;
 change master to master_host='192.168.9.101', master_user='repl',
-  master_password='repl123', master_auto_position=1;
+  master_password='<your-password>', master_auto_position=1;
 start slave;
 ```
 

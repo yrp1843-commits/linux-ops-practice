@@ -351,7 +351,7 @@ vrrp_instance VI_1 {
     advert_int 1
     authentication {
         auth_type PASS
-        auth_pass 1111
+        auth_pass <your-password>
     }
     virtual_ipaddress {
         192.168.9.200/24
@@ -406,7 +406,7 @@ vrrp_instance VI_1 {
     advert_int 1
     authentication {
         auth_type PASS
-        auth_pass 1111
+        auth_pass <your-password>
     }
     virtual_ipaddress {
         192.168.9.200/24
@@ -478,7 +478,7 @@ systemctl start keepalived
 
 **问题 2：Keepalived 启动了但 VIP 不出现。**
 现象：两台都没有 VIP，日志里一堆 Unknown keyword。
-原因：老版本 Keepalived 解析不了 `authentication { auth_type PASS; auth_pass 1111 }` 这种一行写法。
+原因：老版本 Keepalived 解析不了 `authentication { auth_type PASS; auth_pass <your-password> }` 这种一行写法。
 解决：所有块都改成多行写法（每项一行），重启后 VIP 正常出现。看日志用 `journalctl -u keepalived -n 20`。
 
 **问题 3：刷新页面 IP 不轮换。**

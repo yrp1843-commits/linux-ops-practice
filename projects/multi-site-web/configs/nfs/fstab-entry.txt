@@ -1,0 +1,2 @@
+# 客户端 web01 /etc/fstab 追加一行，实现开机自动挂载
+192.168.9.100:/data/nfs /mnt/nfs nfs defaults 0 0

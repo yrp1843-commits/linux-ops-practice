@@ -12,6 +12,14 @@
 4. vsftpd FTP 服务搭建完成：yum 源失效时改从镜像站下载 rpm 包安装；创建专用 FTP 账号、禁止匿名登录、开启 chroot 锁定家目录，客户端上传、下载文件验证通过；排查并解决 nologin 用户需加入 /etc/shells 才能登录 FTP 的问题；
 5. 编写 Shell 巡检脚本并实际跑通，可查看系统运行状态。
 
+## 实质性交付物（实操使用的配置文件与脚本）
+
+- [configs/nginx/site1.conf](configs/nginx/site1.conf) / [site2.conf](configs/nginx/site2.conf)：双站点虚拟主机（8081/8082、独立日志）
+- [configs/mysql/init-databases.sql](configs/mysql/init-databases.sql)：双库双账号最小权限初始化 SQL
+- [scripts/mysql-backup.sh](scripts/mysql-backup.sh)：mysqldump 双库备份脚本（保留 7 天）
+- [configs/nfs/exports](configs/nfs/exports) + [fstab-entry.txt](configs/nfs/fstab-entry.txt)：NFS 共享与开机自动挂载
+- [configs/ftp/vsftpd.conf](configs/ftp/vsftpd.conf)：vsftpd 禁匿名 chroot 配置
+
 ## 详细文档
 
 - [巡检脚本与 Nginx 多站点](nginx-multi-site.md)

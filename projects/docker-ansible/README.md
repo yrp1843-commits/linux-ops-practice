@@ -10,6 +10,13 @@ Docker 方面：配置镜像加速源解决拉取慢的问题，编写 Dockerfil
 2. Ansible 配置 SSH 免密登录，三台主机连通性测试全部成功；编写 inventory 清单与 playbook，一条命令批量完成创建 ops 用户、下发 /etc/motd 配置、保障 Node Exporter 服务运行；
 3. 同一 playbook 重复执行验证幂等：第一遍执行完成变更，第二遍 changed=0，重复执行不会造成重复变更。
 
+## 实质性交付物（实操使用的代码与配置）
+
+- [docker/Dockerfile](docker/Dockerfile) + [docker/index.html](docker/index.html)：构建 myweb:v1 镜像（`docker build -t myweb:v1 .`，`docker run -d --name myweb --restart unless-stopped -p 8088:80 myweb:v1`）
+- [ansible/hosts](ansible/hosts)：三台主机清单
+- [ansible/site.yml](ansible/site.yml)：批量建 ops 用户、下发 motd、保障 node_exporter 运行的 playbook（幂等验证 changed=0）
+- [ansible/ansible.cfg](ansible/ansible.cfg)：Ansible 配置
+
 ## 详细文档
 
 - [Docker 容器](docker.md)

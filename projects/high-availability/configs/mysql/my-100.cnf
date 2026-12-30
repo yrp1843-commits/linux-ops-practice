@@ -1,0 +1,7 @@
+# 192.168.9.100 /etc/my.cnf 追加段（一主两从 GTID 复制）
+[mysqld]
+server-id=100
+log-bin=mysql-bin
+gtid-mode=ON
+enforce-gtid-consistency=ON
+log-slave-updates=ON

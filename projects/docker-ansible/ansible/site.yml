@@ -1,0 +1,21 @@
+---
+- name: 批量基础配置
+  hosts: ops
+  gather_facts: false
+  tasks:
+    - name: 创建 ops 用户
+      user:
+        name: ops
+        state: present
+
+    - name: 下发 /etc/motd
+      copy:
+        content: "Authorized access only.\n"
+        dest: /etc/motd
+        mode: "0644"
+
+    - name: 确保 node_exporter 运行
+      service:
+        name: node_exporter
+        state: started
+        enabled: true
